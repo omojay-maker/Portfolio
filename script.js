@@ -1,68 +1,110 @@
-// toggle icon navbar
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
+// Auto Type Effect for Portfolio Page
+  const words = ["Website Developer", "Frontend Developer", "Backend Developer"];
+  const el = document.querySelector(".auto-type");
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
-}
-// scroll sections
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let wait = 2000;
 
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 100;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
+  function type() {
+    const current = words[wordIndex];
+    let typed = current.substring(0, charIndex);
+    el.textContent = typed;
 
-        if(top >= offset && top < offset + height) {
-            //active navbar links
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
+    if (!isDeleting && charIndex < current.length) {
+      charIndex++;
+      setTimeout(type, 100);
+    } else if (isDeleting && charIndex > 0) {
+      charIndex--;
+      setTimeout(type, 50);
+    } else {
+      isDeleting = !isDeleting;
+      if (!isDeleting) wordIndex = (wordIndex + 1) % words.length;
+      setTimeout(type, wait);
+    }
+  }
 
-            //active sections for animation on scroll
-            sec.classList.add('show-animate');
-        }
-        // if want to use animation that repeats on scroll use this
-        else {
-            sec.classList.remove('show-animate');
-        }
+  document.addEventListener("DOMContentLoaded", type);
+
+  
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("header .navbar a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      const sectionHeight = section.clientHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+        current = section.getAttribute("id");
+      }
     });
-    //sticky header 
-    let header = document.querySelector('header');
 
-    header.classList.toggle('sticky', window.scrollY > 100);
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
 
-    // remove toggle icon and navbar when click navbar links (scroll) 
-    menuIcon.classList.remove('bx-x');
-    navbar.classList.remove('active');
 
-    //animation footer on scroll
-    let footer = document.querySelector('footer');
 
-    footer.classList.toggle('show-animate', this.innerHeight + this.scrollY >= document.scrollingElement.scrollHeight);
-}
+// Hamburger Menu Toggle for Mobile Navigation
+  document.addEventListener("DOMContentLoaded", function () {
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav-menu");
 
-emailjs.init('toIN7kP5mwr5QaZ58');
+    hamburger.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+    });
 
-document.getElementById("contactForm").addEventListener("submit", function (e) {
-e.preventDefault();
-  const templateParams = {
-    name: this.fullName.value,
-    email: this.email.value,
-    phone: this.mobileNumber.value,
-    subject: this.subject.value,
-    message: this.message.value,
-  };
-
-  console.log(templateParams); // Check if the form fields are correctly captured
-
-  emailjs.send("service_ull6o1d", "template_3xauo2n", templateParams).then(function (response) {alert("Message sent successfully!");},
-      function (error) {alert("Failed to send message. Please try again.");console.error(error); // Log the error for debugging
-        }
+    document.querySelectorAll(".navbar a").forEach(link =>
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+      })
     );
-})
+  });
+
+
+  const form = document.getElementById("contact-form");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const phone = formData.get("phone");
+    const message = formData.get("message");
+
+    if (!name || !email || !phone || !message) {
+      alert("Please fill out all fields.");
+      return;
+    }
+
+    alert("Message submitted successfully!");
+
+    // Reset the form
+    form.reset();
+  });
+
+
+  const scrollBtn = document.querySelector('.scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollBtn.classList.add('show');
+    }
+    
+    else {
+      scrollBtn.classList.remove('show');
+    }
+  });
+
+  scrollBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
