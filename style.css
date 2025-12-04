@@ -37,10 +37,20 @@ header .logo{
   color: beige;
 }
 
-.hamburger:hover {
+.hamburger {
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.hamburger:hover,
+.hamburger:focus {
   color: cyan;
   transform: scale(1.1);
   transition: 0.3s ease-in-out;
+  outline: 2px solid cyan;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 
@@ -90,6 +100,12 @@ header .navbar a{
   animation: dropIn 0.6s ease-out forwards;
   transition: color 0.3s ease;
   position: relative;
+}
+
+header .navbar a:focus {
+  outline: 2px solid cyan;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 header .navbar a::after {
@@ -209,6 +225,12 @@ header .navbar a.active::after {
   font-weight: 15px;
   transition: all 0.4s ease;
   box-shadow: 0 0 0 transparent;
+  cursor: pointer;
+}
+
+.text-content .btn button:focus {
+  outline: 2px solid beige;
+  outline-offset: 3px;
 }
 
 .text-content .btn button a{
@@ -257,6 +279,11 @@ header .navbar a.active::after {
   opacity: 0;
   transform: translateY(-20px);
   animation: dropIn 0.6s ease-out forwards;
+}
+
+.text-content .social-btn a:focus {
+  outline: 2px solid cyan;
+  outline-offset: 3px;
 }
 
 .text-content .social-btn a i {
@@ -557,6 +584,12 @@ header .navbar a.active::after {
   font-weight: 15px;
   transition: all 0.4s ease;
   box-shadow: 0 0 0 transparent;
+  cursor: pointer;
+}
+
+.project-block button:focus {
+  outline: 2px solid beige;
+  outline-offset: 3px;
 }
 
 .project-block button::before{
@@ -716,6 +749,57 @@ header .navbar a.active::after {
 
 .contact-right textarea{
   height: 16rem;
+  resize: vertical;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus {
+  outline: 2px solid cyan;
+  outline-offset: 2px;
+}
+
+.form-message {
+  display: none;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-message.success {
+  background-color: rgba(0, 255, 0, 0.1);
+  color: #00ff00;
+  border: 1px solid #00ff00;
+}
+
+.form-message.error {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+}
+
+.contact-right button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .contact-right button{
@@ -736,6 +820,12 @@ header .navbar a.active::after {
   box-shadow: 0 0 0 transparent;
   text-decoration: none;
   color: #014D56;
+  cursor: pointer;
+}
+
+.contact-right button:focus {
+  outline: 2px solid beige;
+  outline-offset: 3px;
 }
 
 .contact-right button::before{
@@ -778,6 +868,11 @@ header .navbar a.active::after {
 .scroll-top.show {
   opacity: 1;
   pointer-events: auto;
+}
+
+.scroll-top:focus {
+  outline: 2px solid cyan;
+  outline-offset: 3px;
 }
 .footer {
   width: 100%;

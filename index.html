@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Omojola Emmanuel - Full Stack Web Developer specializing in Python, Django, and modern front-end technologies">
   <title>Omojola Emmanuel | Portfolio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
@@ -23,17 +24,17 @@
         <span data-aos="fade-down" data-aos-delay="600">Y</span>
       </div>
 
-      <div class="hamburger" id="hamburger">
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
          <i class="fas fa-bars"></i>
-      </div>
+      </button>
 
-      <div class="navbar" id="nav-menu">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <nav class="navbar" id="nav-menu" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="active" aria-label="Home section">Home</a>
+        <a href="#about" aria-label="About section">About</a>
+        <a href="#skills" aria-label="Skills section">Skills</a>
+        <a href="#projects" aria-label="Projects section">Projects</a>
+        <a href="#contact" aria-label="Contact section">Contact</a>
+      </nav>
     </header>
     <div class="text-content">
       <h1 data-aos="fade" data-aos-delay="800">
@@ -49,14 +50,14 @@
         I stay committed to learning, improving, and building meaningful solutions.
       </p>
       <div class="btn" data-aos="zoom-in" data-aos-delay="1400" data-aos-duration="1000">
-        <button><a href="">Download CV</a></button>
+        <button><a href="mailto:omojolae6@gmail.com?subject=CV Request&body=Hi, I would like to request your CV." aria-label="Request CV via email">Download CV</a></button>
       </div>
-      <div class="social-btn">
-        <a href="https://wa.me/07010149662" target="_blank" style="animation-delay: 1.2s;"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://instagram.com/omojay46" target="_blank" style="animation-delay: 1.4s;"><i class="fab fa-instagram"></i></a>
-        <a href="https://x.com/OmojolaEmm18" target="_blank" style="animation-delay: 1.6s;"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/omojola-emmanuel-382883315?trk=reactions-list-ALL_feed-actor-name" target="_blank" style="animation-delay: 1.8s;"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/omojay-maker" target="_blank" style="animation-delay: 2s;"><i class="fab fa-github"></i></a>
+      <div class="social-btn" role="list">
+        <a href="https://wa.me/07010149662" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp contact" style="animation-delay: 1.2s;" role="listitem"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://instagram.com/omojay46" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile" style="animation-delay: 1.4s;" role="listitem"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/OmojolaEmm18" target="_blank" rel="noopener noreferrer" aria-label="Twitter profile" style="animation-delay: 1.6s;" role="listitem"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/omojola-emmanuel-382883315?trk=reactions-list-ALL_feed-actor-name" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" style="animation-delay: 1.8s;" role="listitem"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/omojay-maker" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" style="animation-delay: 2s;" role="listitem"><i class="fab fa-github"></i></a>
       </div>
     </div>
   </section>
@@ -64,7 +65,7 @@
   <!-- about section -->
   <section class="about" id="about">
     <div class="img" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000">
-      <img src="media/IMG_20250525_153821.jpg" alt="">
+      <img src="media/IMG_20250525_153821.jpg" alt="Omojola Emmanuel - Web Developer">
     </div>
 
     <div class="text" data-aos="fade-left" data-aos-delay="600" data-aos-duration="1000">
@@ -141,31 +142,31 @@
     <h2>My <span>Projects</span></h2>
     <div class="project-content">
       <div class="project-block" data-aos="zoom-in" data-aos-delay="200" data-aos-duration="1000">
-        <img src="media/cctv-web-image.png" alt="project1">
-        <h2>CCTV Web Monitor</h2>
+        <img src="media/finacetracker.png" alt="finacetracker">
+        <h2>Finance Tracker</h2>
         <p>
-          A responsive web application for viewing live CCTV feeds remotely with a clean and user-friendly
-          interface.
+          A lightweight web app that helps users record expenses, organize them into categories,
+          and see their total spending at a glance. Built to keep budgeting simple and clear.
         </p>
-        <button><a href="https://omojay-maker.github.io/OMOJAY/">Visit Site</a></button>
+        <button><a href="https://financetracker-jkc0.onrender.com/" target="_blank" rel="noopener noreferrer">Visit Site</a></button>
       </div>
 
       <div class="project-block" data-aos="zoom-in" data-aos-delay="400" data-aos-duration="1000">
-        <img src="media/Food App.webp" alt="project2">
+        <img src="media/Food App.webp" alt="Mobile Food Web application interface">
         <h2>Mobile Food Web</h2>
         <p>
           A mobile-first food ordering website that lets users browse the menu and place orders with ease.
         </p>
-        <button><a href="">Visit Site</a></button>
+        <button><a href="https://github.com/omojay-maker" target="_blank" rel="noopener noreferrer" aria-label="View Mobile Food Web project on GitHub">View Project</a></button>
       </div>
 
       <div class="project-block" data-aos="zoom-in" data-aos-delay="600" data-aos-duration="1000">
-        <img src="media/socila media adverttisment dash board.png" alt="project3">
+        <img src="media/socila media adverttisment dash board.png" alt="MediaMetric dashboard interface">
         <h2>MediaMetric</h2>
         <p>
           A responsive dashboard for monitoring and managing social media ad performance.
         </p>
-        <button><a href="">Visit Site</a></button>
+        <button><a href="https://github.com/omojay-maker" target="_blank" rel="noopener noreferrer" aria-label="View MediaMetric project on GitHub">View Project</a></button>
       </div>
     </div>
   </section>
@@ -199,12 +200,20 @@
     <div class="contact-right" data-aos="fade-left" data-aos-delay="400" data-aos-duration="1000">
       <p class="privacy-text">We respect your privacy and keep your data completely confidential.</p>
       <h4>SEND US A MESSAGE</h4>
-      <form id="contact-form">
-        <input type="text" name="name" placeholder="Name" data-aos="fade-up" data-aos-delay="500">
-        <input type="text" name="phone" placeholder="Phone" data-aos="fade-up" data-aos-delay="600">
-        <input type="email" name="email" placeholder="Email" data-aos="fade-up" data-aos-delay="700">
-        <textarea placeholder="Message" name="message" data-aos="fade-up" data-aos-delay="800"></textarea>
-        <button type="submit">Send Message</button>
+      <form id="contact-form" aria-label="Contact form">
+        <label for="name" class="sr-only">Name</label>
+        <input type="text" id="name" name="name" placeholder="Name" required aria-required="true" data-aos="fade-up" data-aos-delay="500">
+        <label for="phone" class="sr-only">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="Phone" required aria-required="true" data-aos="fade-up" data-aos-delay="600">
+        <label for="email" class="sr-only">Email</label>
+        <input type="email" id="email" name="email" placeholder="Email" required aria-required="true" data-aos="fade-up" data-aos-delay="700">
+        <label for="message" class="sr-only">Message</label>
+        <textarea id="message" placeholder="Message" name="message" required aria-required="true" data-aos="fade-up" data-aos-delay="800"></textarea>
+        <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+        <button type="submit" id="submit-btn">
+          <span class="btn-text">Send Message</span>
+          <span class="btn-loader" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+        </button>
       </form>
     </div>
   </section>
@@ -214,11 +223,12 @@
   </footer>
 
   <!-- scroll to top button -->
-  <a href="#" class="scroll-top" title="Go to top">
+  <a href="#" class="scroll-top" title="Go to top" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </a>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     AOS.init({
       duration: 800,
